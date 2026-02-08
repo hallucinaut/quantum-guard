@@ -1,0 +1,62 @@
+{
+  "name": "quantum-guard",
+  "version": "1.0.0",
+  "description": "Real quantum computing simulator with QKD protocol, quantum gates, and cryptographic validation",
+  "main": "lib/key-validator.js",
+  "bin": {
+    "qguard": "bin/cli.js",
+    "qsec-validate": "bin/qsec-key.js",
+    "qsec-interactive": "bin/interactive.js"
+  },
+  "scripts": {
+    "start": "node bin/cli.js",
+    "generate": "node bin/cli.js generate",
+    "validate": "node bin/qsec-key.js",
+    "interactive": "node bin/interactive.js",
+    "test": "node tests/test.js",
+    "install": "npm install",
+    "help": "node bin/cli.js",
+    "prepare": "npm install"
+  },
+  "keywords": [
+    "quantum",
+    "quantum-computing",
+    "quantum-cryptography",
+    "qkd",
+    "bb84",
+    "quantum-entanglement",
+    "quantum-states",
+    "quantum-gates",
+    "circuit-simulation",
+    "security",
+    "crypto",
+    "openqasm",
+    "quantum-registry",
+    "quantum-entanglement-simulator",
+    "quantum-circuit-simulator",
+    "quantum-key-distribution"
+  ],
+  "author": {
+    "name": "hallucinaut",
+    "url": "https://github.com/hallucinaut"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hallucinaut/quantum-guard"
+  },
+  "homepage": "https://github.com/hallucinaut/quantum-guard#readme",
+  "bugs": {
+    "url": "https://github.com/hallucinaut/quantum-guard/issues"
+  },
+  "engines": {
+    "node": ">=12.0.0"
+  },
+  "dependencies": {
+    "crypto-js": "^4.2.0",
+    "quantum-circuit": "^0.9.246"
+  },
+  "devDependencies": {},
+  "peerDependencies": {},
+  "optionalDependencies": {}
+}
