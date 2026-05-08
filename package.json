@@ -14,9 +14,7 @@
     "validate": "node bin/qsec-key.js",
     "interactive": "node bin/interactive.js",
     "test": "node tests/test.js",
-    "install": "npm install",
-    "help": "node bin/cli.js",
-    "prepare": "npm install"
+    "help": "node bin/cli.js"
   },
   "keywords": [
     "quantum",

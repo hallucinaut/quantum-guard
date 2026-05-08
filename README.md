@@ -46,7 +46,7 @@ quantum-guard/
 
 - **Bell State**: |Φ+⟩ = (|00⟩ + |11⟩)/√2
 - **GHZ State**: |GHZ⟩ = (|00...0⟩ + |11...1⟩)/√2
-- **W State**: |W⟩ = (|010⟩ + |101⟩)/√2
+- **W State**: |Wₙ⟩ = (|10…0⟩ + |01…0⟩ + … + |00…1⟩) / √n
 - **Computational Basis**: |0⟩, |1⟩
 
 ## 📦 Installation
@@ -66,7 +66,7 @@ npm install
 
 ```bash
 # Show help
-npm start help
+node bin/cli.js
 
 # Validate a key
 npm start validate "YOUR-KEY"
@@ -84,7 +84,8 @@ npm test
 ### Node.js API
 
 ```javascript
-const { QuantumEngine, QuantumState, BB84QKD } = require('./lib/quantum-engine');
+const { QuantumEngine, BB84QKD } = require('./lib/quantum-engine');
+const QuantumKeyValidator = require('./lib/key-validator');
 
 // 1. Create and simulate a quantum circuit
 const engine = new QuantumEngine();
@@ -118,10 +119,10 @@ const bb84 = new BB84QKD();
 const qkdResult = bb84.generateKey(256);
 
 console.log('Sifted key:', qkdResult.siftedKey);
-console.log('Efficiency:', qkdResult.efficiency + '%');
+console.log('Efficiency:', qkdResult.efficiency);
 
 // 6. Get circuit in OpenQASM format
-console.log(custom.toQASM());
+console.log(custom.toString());
 ```
 
 ### Key Validation
@@ -207,9 +208,9 @@ Real quantum computing engine.
 - `cnot(control, target)` - Apply CNOT
 - `tGate(qubitIndex)` - Apply T gate
 - `sGate(qubitIndex)` - Apply S gate
-- `rxGate(qubitIndex, angle)` - Apply RX gate
-- `ryGate(qubitIndex, angle)` - Apply RY gate
-- `rzGate(qubitIndex, angle)` - Apply RZ gate
+- `rx(qubitIndex, angle)` - Apply RX gate
+- `ry(qubitIndex, angle)` - Apply RY gate
+- `rz(qubitIndex, angle)` - Apply RZ gate
 - `swap(q1, q2)` - Apply SWAP gate
 - `createBellState()` - Create Bell state
 - `createGHZState(n)` - Create GHZ state (n qubits)
@@ -220,23 +221,23 @@ Real quantum computing engine.
 - `getDepth()` - Get circuit depth
 - `getGateCount()` - Get gate count
 
-### QuantumState
+### QuantumState (legacy)
 
-Represents a quantum state vector.
+Single-qubit state representation in `lib/quantum-protocol.js`.
 
 **Methods:**
 - `hadamard()` - Apply Hadamard
 - `xGate()` - Apply X gate
 - `zGate()` - Apply Z gate
-- `normalize()` - Normalize state
-- `getProbabilities()` - Get measurement probabilities
+- `measure()` - Simulate measurement (returns 0 or 1)
+- `isSuperposition()` - Check if in superposition state
 
 ### BB84QKD
 
 Quantum Key Distribution protocol.
 
 **Methods:**
-- `generateKey(keyLength)` - Generate key using BB84
+- `generateKey(keyLength, opts?)` - Generate key (opts.seed for deterministic output)
 
 ### QuantumKeyValidator
 
@@ -253,7 +254,7 @@ Validates keys using quantum operations.
 
 ## 📈 Technical Specifications
 
-- **Qubit Count**: 1-4 qubits (configurable)
+- **Qubit Count**: 1-24 qubits
 - **Gate Depth**: Dynamic based on circuit
 - **State Vector**: 2^n dimensions
 - **Probability Range**: 0.0 - 1.0
@@ -319,15 +320,14 @@ MIT
 
 ## ⚠️ Disclaimer
 
-This project uses real quantum computing operations through the quantum-circuit library. It provides a practical implementation of quantum gates and algorithms that can be used for educational purposes and testing quantum protocols.
+This project implements its own state-vector quantum simulator with complex arithmetic, supporting 14 quantum gate types and multi-qubit circuit simulation up to 24 qubits.
 
 ## 🤝 Contributing
 
 Contributions welcome! Please ensure:
 - All tests pass (`npm test`)
-- OpenQASM export is valid
-- State vectors are normalized
-- Probabilities sum to 1
+- State vectors are unit-normalised after simulation
+- Probability conservation holds across gate sequences
 
 ## 📖 Key Features Summary
 

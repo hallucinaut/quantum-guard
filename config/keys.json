@@ -1,12 +1,12 @@
 {
   "valid_keys": [
-    "QKD-2026-SECURE-001",
-    "QKD-2026-SECURE-002",
-    "QKD-2026-SECURE-003"
+    "ESP-L-2026-QSEC-001",
+    "ESP-L-2026-QSEC-002",
+    "ESP-L-2026-QSEC-003"
   ],
   "quantum_params": {
-    "fidelity_threshold": 0.9,
-    "entanglement_factor": 0.95,
+    "fidelity_threshold": 0.85,
+    "entanglement_factor": 0.92,
     "key_rotation_interval": 365,
     "bit_error_rate_threshold": 0.11,
     "protocol": "BB84 Quantum Key Distribution"
